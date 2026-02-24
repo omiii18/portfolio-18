@@ -1,0 +1,36 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+  bio: String
+}
+
+type Plant @table {
+  user: User!
+  name: String!
+  species: String!
+  acquisitionDate: Date!
+  createdAt: Timestamp!
+  notes: String
+  lastWateredDate: Date
+  isPublic: Boolean
+}
+
+type CareActivity @table {
+  plant: Plant!
+  user: User!
+  activityType: String!
+  activityDate: Date!
+  createdAt: Timestamp!
+  notes: String
+  nextReminderDate: Date
+}
+
+type Photo @table {
+  plant: Plant!
+  user: User!
+  imageUrl: String!
+  uploadedAt: Timestamp!
+  caption: String
+}

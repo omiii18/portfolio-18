@@ -1,0 +1,46 @@
+query ListPublicPlants @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  plants(where: {isPublic: {eq: true}}) {
+    id
+    name
+    species
+    notes
+    acquisitionDate
+    lastWateredDate
+    user {
+      displayName
+    }
+  }
+}
+
+query MyPlants @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  plants(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    name
+    species
+    acquisitionDate
+    lastWateredDate
+    notes
+  }
+}
+
+mutation AddCareActivity($plantId: UUID!, $activityType: String!, $activityDate: Date!, $nextReminderDate: Date, $notes: String) @auth(level: USER, insecureReason: "This operation allows authenticated users to add care activities to their own plants.") {
+  careActivity_insert(data: {
+    plantId: $plantId,
+    userId_expr: "auth.uid",
+    activityType: $activityType,
+    activityDate: $activityDate,
+    nextReminderDate: $nextReminderDate,
+    notes: $notes,
+    createdAt_expr: "request.time"
+  })
+}
+
+mutation UpdatePlantNotes($plantId: UUID!, $notes: String!) @auth(level: USER, insecureReason: "This operation allows authenticated users to update notes for their own plants.") {
+  plant_update(
+    key: {id: $plantId},
+    data: {notes: $notes},
+    where: {userId: {eq_expr: "auth.uid"}}
+  ) {
+    id
+  }
+}

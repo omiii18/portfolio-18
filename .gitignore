@@ -1,0 +1,21 @@
+# Firebase
+.firebase/
+.firebaserc
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+firebase-config.js
+**/firebase-config.js
+
+# IDE/OS
+.DS_Store
+.vscode/
+.idea/
+
+# Node (in case they use it later)
+node_modules/
+npm-debug.log*
+
+# Build artifacts
+dist/
+build/

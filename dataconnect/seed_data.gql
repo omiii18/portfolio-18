@@ -1,0 +1,118 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This is seed data and not related to auth.uid") {
+  user_insertMany(data: [
+    {
+      id: "e0a7f1a0-1c2d-4e5f-8b9a-0123456789ab",
+      displayName: "Alice Smith",
+      email: "alice.smith@example.com",
+      bio: "Avid plant collector and gardener.",
+      createdAt: "2023-01-15T10:00:00Z"
+    },
+    {
+      id: "f2c4e6g8-3h5j-7k9l-1m3n-5p7q9r1s3t5u",
+      displayName: "Bob Johnson",
+      email: "bob.johnson@example.com",
+      bio: "Loves succulents and desert plants.",
+      createdAt: "2023-02-20T11:30:00Z"
+    }
+  ])
+  plant_insertMany(data: [
+    {
+      id: "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+      userId: "e0a7f1a0-1c2d-4e5f-8b9a-0123456789ab",
+      name: "Fiddle Leaf Fig",
+      species: "Ficus lyrata",
+      acquisitionDate: "2023-03-01",
+      lastWateredDate: "2023-05-10",
+      isPublic: true,
+      notes: "Growing well, needs lots of light.",
+      createdAt: "2023-03-01T08:00:00Z"
+    },
+    {
+      id: "z9y8x7w6-v5u4-t3s2-r1q0-p9o8n7m6l5k4",
+      userId: "e0a7f1a0-1c2d-4e5f-8b9a-0123456789ab",
+      name: "Monstera Deliciosa",
+      species: "Monstera deliciosa",
+      acquisitionDate: "2023-04-10",
+      lastWateredDate: "2023-05-08",
+      isPublic: false,
+      notes: "New leaves unfurling!",
+      createdAt: "2023-04-10T09:00:00Z"
+    },
+    {
+      id: "12345678-abcd-ef01-2345-6789abcdef01",
+      userId: "f2c4e6g8-3h5j-7k9l-1m3n-5p7q9r1s3t5u",
+      name: "Desert Rose",
+      species: "Adenium obesum",
+      acquisitionDate: "2023-02-25",
+      lastWateredDate: "2023-05-12",
+      isPublic: true,
+      notes: "Blooming beautifully.",
+      createdAt: "2023-02-25T14:00:00Z"
+    }
+  ])
+  careActivity_insertMany(data: [
+    {
+      plantId: "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+      userId: "e0a7f1a0-1c2d-4e5f-8b9a-0123456789ab",
+      activityDate: "2023-05-10",
+      activityType: "Watered",
+      notes: "Gave it a good soak.",
+      createdAt: "2023-05-10T15:00:00Z"
+    },
+    {
+      plantId: "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+      userId: "e0a7f1a0-1c2d-4e5f-8b9a-0123456789ab",
+      activityDate: "2023-05-01",
+      activityType: "Fertilized",
+      notes: "Used liquid fertilizer.",
+      createdAt: "2023-05-01T16:00:00Z",
+      nextReminderDate: "2023-06-01"
+    },
+    {
+      plantId: "z9y8x7w6-v5u4-t3s2-r1q0-p9o8n7m6l5k4",
+      userId: "e0a7f1a0-1c2d-4e5f-8b9a-0123456789ab",
+      activityDate: "2023-05-08",
+      activityType: "Watered",
+      notes: "Checked soil moisture, seemed dry.",
+      createdAt: "2023-05-08T12:00:00Z"
+    },
+    {
+      plantId: "12345678-abcd-ef01-2345-6789abcdef01",
+      userId: "f2c4e6g8-3h5j-7k9l-1m3n-5p7q9r1s3t5u",
+      activityDate: "2023-05-12",
+      activityType: "Watered",
+      notes: "Light watering, it's a succulent.",
+      createdAt: "2023-05-12T10:00:00Z"
+    }
+  ])
+  photo_insertMany(data: [
+    {
+      plantId: "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+      userId: "e0a7f1a0-1c2d-4e5f-8b9a-0123456789ab",
+      imageUrl: "https://example.com/fiddleleaf_fig_1.jpg",
+      caption: "My beautiful Fiddle Leaf Fig!",
+      uploadedAt: "2023-04-20T14:30:00Z"
+    },
+    {
+      plantId: "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+      userId: "e0a7f1a0-1c2d-4e5f-8b9a-0123456789ab",
+      imageUrl: "https://example.com/fiddleleaf_fig_newleaf.jpg",
+      caption: "Look at this new leaf!",
+      uploadedAt: "2023-05-05T11:00:00Z"
+    },
+    {
+      plantId: "z9y8x7w6-v5u4-t3s2-r1q0-p9o8n7m6l5k4",
+      userId: "e0a7f1a0-1c2d-4e5f-8b9a-0123456789ab",
+      imageUrl: "https://example.com/monstera_unfurling.jpg",
+      caption: "Monstera unfurling its new leaf.",
+      uploadedAt: "2023-05-09T13:45:00Z"
+    },
+    {
+      plantId: "12345678-abcd-ef01-2345-6789abcdef01",
+      userId: "f2c4e6g8-3h5j-7k9l-1m3n-5p7q9r1s3t5u",
+      imageUrl: "https://example.com/desertrose_bloom.jpg",
+      caption: "Desert Rose in full bloom!",
+      uploadedAt: "2023-05-13T09:00:00Z"
+    }
+  ])
+}
