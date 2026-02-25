@@ -1,6 +1,6 @@
 'use client';
 
-import { useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import { useScroll, useTransform, useMotionValueEvent, useSpring } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 
 const FRAME_COUNT = 41;
@@ -25,7 +25,14 @@ export default function ScrollyCanvas() {
   });
 
   // Map scroll progress to a frame index (1 to 120)
-  const frameIndex = useTransform(scrollYProgress, [0, 1], [INITIAL_FRAME, FRAME_COUNT]);
+  const rawFrameIndex = useTransform(scrollYProgress, [0, 1], [INITIAL_FRAME, FRAME_COUNT]);
+
+  // Smooth the frame index to eliminate jitter
+  const frameIndex = useSpring(rawFrameIndex, {
+    stiffness: 400,
+    damping: 90,
+    restDelta: 0.001
+  });
 
   // Preload images
   useEffect(() => {
@@ -102,7 +109,7 @@ export default function ScrollyCanvas() {
   }, [imagesLoaded, images, frameIndex]);
 
   // Handle scroll updates
-  useMotionValueEvent(frameIndex, 'change', (latest) => {
+  useMotionValueEvent(frameIndex, 'change', (latest: number) => {
     if (!imagesLoaded || images.length === 0) return;
 
     // Array index is 1 less than frame number, bounded

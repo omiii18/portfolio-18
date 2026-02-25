@@ -3,3 +3,8 @@
 [00:04:36.999] Server  LOG     ✓ Compiled in 256ms
 [00:05:01.012] Browser WARN    Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.
 [00:06:30.525] Server  LOG     ✓ Compiled in 36ms
+[00:34:21.751] Server  LOG     ✓ Compiled in 36ms
+[00:34:21.846] Browser ERROR   uncaughtError: ReferenceError: Can't find variable: useSpring
+[00:34:28.401] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:34:28.424] Server  LOG     ✓ Compiled in 97ms
+[00:34:29.244] Browser WARN    Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.
