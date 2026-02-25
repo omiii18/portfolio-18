@@ -1,0 +1,5 @@
+[00:00:00.695] Server  LOG     ✓ Ready in 479ms
+[00:00:23.961] Browser WARN    Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.
+[00:04:36.999] Server  LOG     ✓ Compiled in 256ms
+[00:05:01.012] Browser WARN    Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.
+[00:06:30.525] Server  LOG     ✓ Compiled in 36ms
